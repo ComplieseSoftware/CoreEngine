@@ -5,7 +5,7 @@
 ![C++20](https://img.shields.io/badge/Language-C%2B%2B20-blue.svg)
 ![OpenGL](https://img.shields.io/badge/API-OpenGL%203.3%20Core-green.svg)
 ![Platform](https://img.shields.io/badge/Platform-Windows%20x64-orange.svg)
-![License](https://img.shields.io/badge/License-MIT-lightgrey.svg)
+![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)
 
 **Core Engine** is a lightweight, custom 2D/3D game engine built from scratch in modern **C++20** and **OpenGL 3.3 Core Profile**. Designed from first principles, the engine focuses on clean architectural boundaries, zero-overhead abstractions, and direct hardware interaction.
 
@@ -38,7 +38,7 @@ Constructive feedback, code reviews, architecture tips, and contributions are al
   - Custom **GPU State Caching** mechanism eliminating redundant driver state transitions (`glBindTexture`, `glUseProgram`, `glBindVertexArray`).
 - **Hardware-Agnostic Input System:**
   - Strongly typed keyboard abstraction (`InputKeys.h` / `enum class Key`).
-  - Clean query interface (`Input::isPressed`) shielding gameplay code from underlying windowing and GLFW dependencies.
+  - Clean query interface (`Input::isPressed`, `InputMouse::isPressed`) shielding gameplay code from underlying windowing and GLFW dependencies.
 - **Thread-Safe Logging Subsystem:**
   - Multithreaded logger with categorized severity levels (`INFO`, `WARN`, `ERROR`, `FATAL`).
 
@@ -77,10 +77,10 @@ All dependencies are strictly vetted for performance and permissive commercial l
 ### Steps
 1. Clone the repository:
    ```bash
-   git clone https://github.com
+   git clone https://github.com/ComplieseSoftware/CoreEngine
    cd CoreEngine
    ```
-2. Open the solution file (`CoreEngine.slnx` / `CoreEngine.sln`) in **Visual Studio 2022**.
+2. Open the solution file (`CoreEngine.slnx` / `CoreEngine.sln`) in **Visual Studio 2026**.
 3. Set the build configuration to **Release** and platform to **x64**.
 4. Build the solution (`Ctrl + Shift + B`). The engine will compile into a static `.lib` library inside `x64/Release/`.
 5. Link `CoreEngine.lib` and include the `src/api/` headers in your client game project (ensure `Shaders/` and `materials/` directories are placed alongside the final `.exe`).
