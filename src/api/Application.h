@@ -32,6 +32,18 @@ public:
 
 	void setBackgroundColor(float R, float G, float B, float Alpha);
 private:
+	Renderer m_render{};
+	Window m_window{};
+
+	Shader m_gameShaders{};
+	Shader m_uiShaders{};
+	Shader* m_currShader{ nullptr };
+
+	std::function<void(float)> m_updateCallBack{ nullptr };
+	std::function<void()> m_renderCallBack{ nullptr };
+	std::function<void()> m_inputCallBack{ nullptr };
+	std::function<void()> m_initCallBack{ nullptr };
+
 	enum class RenderState {
 		LOADING,
 		GAME
@@ -49,20 +61,10 @@ private:
 
 	std::string m_appName{};
 
-	std::function<void(float)> m_updateCallBack{ nullptr };
-	std::function<void()> m_renderCallBack{ nullptr };
-	std::function<void()> m_inputCallBack{ nullptr };
-	std::function<void()> m_initCallBack{ nullptr };
-
-	Renderer m_render{};
-	Window m_window{};
 	RenderState m_currRender{};
-
-	Shader m_gameShaders{};
-	Shader m_uiShaders{};
-	Shader* m_currShader{ nullptr };
 
 	Texture2D m_textureLoading{};
 
 	bool m_isVisibleIntroduction{};
+	bool m_isInitialized{};
 };

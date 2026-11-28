@@ -6,6 +6,8 @@
 
 class Window {
 public:
+	~Window();
+
 	void init(const int width, const int height, const std::string& title);
 	void swapBuffers();
 	void pollEvents();

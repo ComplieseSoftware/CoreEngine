@@ -8,15 +8,17 @@
 
 class Texture2D {
 public:
+	~Texture2D();
+
 	void loadTexture2D(const std::string& picPath);
 	void imageFree2D() const;
 	void bindTexture2D() const;
-	void disable() const;
+	void disable();
 
 	int getTextureID() const;
 private:
-	uint32_t texture{};
+	uint32_t m_texture{};
 
-	int width, height, nrChannels;
-	unsigned char* data{};
+	int m_width, m_height, m_nrChannels;
+	unsigned char* m_data{};
 };

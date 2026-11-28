@@ -10,6 +10,10 @@
 
 void framebuffer_size_callback(GLFWwindow* window, const int width, const int height);
 
+Window::~Window() {
+	close();
+}
+
 void Window::init(const int width, const int height, const std::string& title) {
 	// Next, we will configure GLFW:
 	Logger::init("", true); // Initialize the logger
@@ -62,6 +66,13 @@ void Window::setShouldClose(const bool isClose) {
 }
 
 void Window::close() {
+	if (m_window == nullptr) {
+		Logger::fatal("Window wasn't initialized");
+		return;
+	}
+
+	glfwDestroyWindow(m_window);
+	m_window = nullptr;
 	glfwTerminate();
 }
 
