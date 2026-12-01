@@ -8,6 +8,7 @@
 ![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)
 
 **Core Engine** is a lightweight, custom 2D/3D(soon) game engine built from scratch in modern **C++20** and **OpenGL 3.3 Core Profile**. Designed from first principles, the engine focuses on clean architectural boundaries, zero-overhead abstractions, and direct hardware interaction.
+**Note on AI Usage:** This engine is hand-crafted, not AI-generated. I use AI strictly as a learning and debugging assistant to better understand C++20 and OpenGL internals, while designing and writing the codebase myself.
 
 ---
 

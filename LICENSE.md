@@ -85,3 +85,4 @@ This Software utilizes the following third-party open-source libraries; the use 
 * **GLFW** — zlib/libpng License (Copyright (c) 2002–2006 Marcus Geelnard, Copyright (c) 2006–2019 Camilla Löwy)
 * **stb_image** — Public Domain / MIT License (Copyright (c) 2017 Sean Barrett)
 * **miniaudio** - Public Domain / MIT No Attribution License (Copyright (c) 2026 David Reid)
+* **Dear ImGui** - Public Domain / MIT License (Copyright (c) 2014-2026 Omar Cornut)
