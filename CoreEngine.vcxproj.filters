@@ -76,6 +76,21 @@
     <Filter Include="API\Sound\2D">
       <UniqueIdentifier>{a11da2f1-efdc-42d9-ae14-4362999bbb7a}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Файлы ресурсов\imgui">
+      <UniqueIdentifier>{1fb537d5-920e-45ca-b500-79b015ac6eec}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Файлы ресурсов\imgui\backends">
+      <UniqueIdentifier>{1dc0734f-c05e-4511-b58d-1a91d80e051a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Renderer\Framebuffer">
+      <UniqueIdentifier>{1440beff-d83e-4499-938c-2cda750b93a7}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Entity">
+      <UniqueIdentifier>{3cf8680f-4a93-4320-a5f1-13a2d27390c9}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Utils">
+      <UniqueIdentifier>{f97a83c0-4e71-4f03-bf44-c07bdb85e627}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="main.cpp">
@@ -122,6 +137,36 @@
     </ClCompile>
     <ClCompile Include="src\api\audio\audio2D\Audio2D.cpp">
       <Filter>API\Sound\2D</Filter>
+    </ClCompile>
+    <ClCompile Include="Dependencies\imgui\imgui.cpp">
+      <Filter>Файлы ресурсов\imgui</Filter>
+    </ClCompile>
+    <ClCompile Include="Dependencies\imgui\imgui_demo.cpp">
+      <Filter>Файлы ресурсов\imgui</Filter>
+    </ClCompile>
+    <ClCompile Include="Dependencies\imgui\imgui_draw.cpp">
+      <Filter>Файлы ресурсов\imgui</Filter>
+    </ClCompile>
+    <ClCompile Include="Dependencies\imgui\imgui_tables.cpp">
+      <Filter>Файлы ресурсов\imgui</Filter>
+    </ClCompile>
+    <ClCompile Include="Dependencies\imgui\imgui_widgets.cpp">
+      <Filter>Файлы ресурсов\imgui</Filter>
+    </ClCompile>
+    <ClCompile Include="Dependencies\imgui\backends\imgui_impl_glfw.cpp">
+      <Filter>Файлы ресурсов\imgui\backends</Filter>
+    </ClCompile>
+    <ClCompile Include="Dependencies\imgui\backends\imgui_impl_opengl3.cpp">
+      <Filter>Файлы ресурсов\imgui\backends</Filter>
+    </ClCompile>
+    <ClCompile Include="src\renderer\framebuffer\Framebuffer.cpp">
+      <Filter>Renderer\Framebuffer</Filter>
+    </ClCompile>
+    <ClCompile Include="src\entity\Entity.cpp">
+      <Filter>Entity</Filter>
+    </ClCompile>
+    <ClCompile Include="src\utils\FileDialog.cpp">
+      <Filter>Utils</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -178,6 +223,42 @@
     </ClInclude>
     <ClInclude Include="src\api\audio\audio2D\Audio2D.h">
       <Filter>API\Sound\2D</Filter>
+    </ClInclude>
+    <ClInclude Include="Dependencies\imgui\imconfig.h">
+      <Filter>Файлы ресурсов\imgui</Filter>
+    </ClInclude>
+    <ClInclude Include="Dependencies\imgui\imgui.h">
+      <Filter>Файлы ресурсов\imgui</Filter>
+    </ClInclude>
+    <ClInclude Include="Dependencies\imgui\imgui_internal.h">
+      <Filter>Файлы ресурсов\imgui</Filter>
+    </ClInclude>
+    <ClInclude Include="Dependencies\imgui\imstb_rectpack.h">
+      <Filter>Файлы ресурсов\imgui</Filter>
+    </ClInclude>
+    <ClInclude Include="Dependencies\imgui\imstb_textedit.h">
+      <Filter>Файлы ресурсов\imgui</Filter>
+    </ClInclude>
+    <ClInclude Include="Dependencies\imgui\imstb_truetype.h">
+      <Filter>Файлы ресурсов\imgui</Filter>
+    </ClInclude>
+    <ClInclude Include="Dependencies\imgui\backends\imgui_impl_glfw.h">
+      <Filter>Файлы ресурсов\imgui\backends</Filter>
+    </ClInclude>
+    <ClInclude Include="Dependencies\imgui\backends\imgui_impl_opengl3.h">
+      <Filter>Файлы ресурсов\imgui\backends</Filter>
+    </ClInclude>
+    <ClInclude Include="Dependencies\imgui\backends\imgui_impl_opengl3_loader.h">
+      <Filter>Файлы ресурсов\imgui\backends</Filter>
+    </ClInclude>
+    <ClInclude Include="src\renderer\framebuffer\Framebuffer.h">
+      <Filter>Renderer\Framebuffer</Filter>
+    </ClInclude>
+    <ClInclude Include="src\entity\Entity.h">
+      <Filter>Entity</Filter>
+    </ClInclude>
+    <ClInclude Include="src\utils\FileDialog.h">
+      <Filter>Utils</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

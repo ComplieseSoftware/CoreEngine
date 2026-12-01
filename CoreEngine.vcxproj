@@ -40,13 +40,13 @@
     <CharacterSet>Unicode</CharacterSet>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
-    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <ConfigurationType>Application</ConfigurationType>
     <UseDebugLibraries>true</UseDebugLibraries>
     <PlatformToolset>v145</PlatformToolset>
     <CharacterSet>Unicode</CharacterSet>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
-    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <ConfigurationType>Application</ConfigurationType>
     <UseDebugLibraries>false</UseDebugLibraries>
     <PlatformToolset>v145</PlatformToolset>
     <WholeProgramOptimization>true</WholeProgramOptimization>
@@ -119,7 +119,7 @@
       <PreprocessorDefinitions>_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <LanguageStandard>stdcpp20</LanguageStandard>
-      <AdditionalIncludeDirectories>N:\glfw-3.5.1\include;$(ProjectDir)Dependencies\GLAD\include;$(SolutionDir)src;$(ProjectDir)Dependencies</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>N:\glfw-3.5.1\include;$(ProjectDir)Dependencies\GLAD\include;$(SolutionDir)src;$(ProjectDir)Dependencies;$(ProjectDir)Dependencies\imgui;$(ProjectDir)Dependencies\imgui\backends</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
@@ -144,7 +144,7 @@
       <PreprocessorDefinitions>NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <LanguageStandard>stdcpp20</LanguageStandard>
-      <AdditionalIncludeDirectories>N:\glfw-3.5.1\include;$(ProjectDir)Dependencies\GLAD\include;$(SolutionDir)src;$(ProjectDir)Dependencies</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>N:\glfw-3.5.1\include;$(ProjectDir)Dependencies\GLAD\include;$(SolutionDir)src;$(ProjectDir)Dependencies;$(ProjectDir)Dependencies\imgui;$(ProjectDir)Dependencies\imgui\backends</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
@@ -162,6 +162,13 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="Dependencies\GLAD\src\glad.c" />
+    <ClCompile Include="Dependencies\imgui\backends\imgui_impl_glfw.cpp" />
+    <ClCompile Include="Dependencies\imgui\backends\imgui_impl_opengl3.cpp" />
+    <ClCompile Include="Dependencies\imgui\imgui.cpp" />
+    <ClCompile Include="Dependencies\imgui\imgui_demo.cpp" />
+    <ClCompile Include="Dependencies\imgui\imgui_draw.cpp" />
+    <ClCompile Include="Dependencies\imgui\imgui_tables.cpp" />
+    <ClCompile Include="Dependencies\imgui\imgui_widgets.cpp" />
     <ClCompile Include="Dependencies\stb_image\stb_image.cpp" />
     <ClCompile Include="main.cpp" />
     <ClCompile Include="src\api\Application.cpp" />
@@ -170,16 +177,28 @@
     <ClCompile Include="src\api\input\Mouse\InputMouse.cpp" />
     <ClCompile Include="src\api\texture\texture2DApi\GameTexture2D.cpp" />
     <ClCompile Include="src\audioEngine\2DAudioEngine\AudioEngine2D.cpp" />
+    <ClCompile Include="src\entity\Entity.cpp" />
     <ClCompile Include="src\logger\logger.cpp">
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">false</ExcludedFromBuild>
     </ClCompile>
     <ClCompile Include="src\math\vector\vector.cpp" />
+    <ClCompile Include="src\renderer\framebuffer\Framebuffer.cpp" />
     <ClCompile Include="src\renderer\renderer.cpp" />
     <ClCompile Include="src\renderer\textures\texture2D.cpp" />
     <ClCompile Include="src\renderer\window\windowRenderer.cpp" />
     <ClCompile Include="src\shaders\src\Shader.cpp" />
+    <ClCompile Include="src\utils\FileDialog.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="Dependencies\imgui\backends\imgui_impl_glfw.h" />
+    <ClInclude Include="Dependencies\imgui\backends\imgui_impl_opengl3.h" />
+    <ClInclude Include="Dependencies\imgui\backends\imgui_impl_opengl3_loader.h" />
+    <ClInclude Include="Dependencies\imgui\imconfig.h" />
+    <ClInclude Include="Dependencies\imgui\imgui.h" />
+    <ClInclude Include="Dependencies\imgui\imgui_internal.h" />
+    <ClInclude Include="Dependencies\imgui\imstb_rectpack.h" />
+    <ClInclude Include="Dependencies\imgui\imstb_textedit.h" />
+    <ClInclude Include="Dependencies\imgui\imstb_truetype.h" />
     <ClInclude Include="Dependencies\miniaudio\miniaudio.h" />
     <ClInclude Include="Dependencies\stb_image\stb_image.h" />
     <ClInclude Include="src\api\Application.h" />
@@ -191,13 +210,16 @@
     <ClInclude Include="src\api\texture\texture2DApi\GameTexture2D.h" />
     <ClInclude Include="src\audioEngine\2DAudioEngine\AudioEngine2D.h" />
     <ClInclude Include="src\config\Config.h" />
+    <ClInclude Include="src\entity\Entity.h" />
     <ClInclude Include="src\logger\logger.h" />
     <ClInclude Include="src\math\vector\vector.h" />
+    <ClInclude Include="src\renderer\framebuffer\Framebuffer.h" />
     <ClInclude Include="src\renderer\renderer.h" />
     <ClInclude Include="src\renderer\textures\texture2D.h" />
     <ClInclude Include="src\renderer\vertex3D\Vertex3D.h" />
     <ClInclude Include="src\renderer\window\windowRenderer.h" />
     <ClInclude Include="src\shaders\src\Shader.h" />
+    <ClInclude Include="src\utils\FileDialog.h" />
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="Resource.rc">

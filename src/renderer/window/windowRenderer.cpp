@@ -53,11 +53,11 @@ bool Window::getShouldClose() const {
 	return glfwWindowShouldClose(m_window);
 }
 
-void Window::swapBuffers() {
+void Window::swapBuffers() const {
 	glfwSwapBuffers(m_window);
 }
 
-void Window::pollEvents() {
+void Window::pollEvents() const {
 	glfwPollEvents();
 }
 
@@ -80,7 +80,7 @@ void Window::setIcon(const std::string& iconPath) {
 	GLFWimage icon;
 
 	int channels;
-	icon.pixels = stbi_load("materials/icon48x48.png", &icon.width, &icon.height, &channels, 0);
+	icon.pixels = stbi_load(iconPath.c_str(), &icon.width, &icon.height, &channels, 0);
 
 	if (icon.pixels) {
 		glfwSetWindowIcon(m_window, 1, &icon);
@@ -91,9 +91,14 @@ void Window::setIcon(const std::string& iconPath) {
 	}
 }
 
+void Window::setMaximizeWindow() const {
+	glfwMaximizeWindow(m_window);
+}
+
 GLFWwindow* Window::getWindow() const {
 	if (m_window == nullptr) {
 		Logger::fatal("Window wasn't initialized");
+		return nullptr;
 	}
 	else {
 		return m_window;

@@ -19,7 +19,6 @@ void Texture2D::loadTexture2D(const std::string& path) {
 	glBindTexture(GL_TEXTURE_2D, m_texture); // Bind the texture as GL_TEXTURE_2D since we are working with a 2D texture
 
 	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_REPEAT); // Configure texture wrapping. The 1st parameter specifies the texture target (2D, so GL_TEXTURE_2D), the 2nd specifies the option and axis to configure, and the 3rd sets the wrapping mode (we use standard repeating)
-	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
 	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
 	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR_MIPMAP_LINEAR);
 

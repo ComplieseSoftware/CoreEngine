@@ -11,6 +11,10 @@
 #include "shaders/src/Shader.h"
 #include "audioEngine/2DAudioEngine/AudioEngine2D.h"
 
+#include "imgui.h"
+#include "imgui_impl_glfw.h"
+#include "imgui_impl_opengl3.h"
+
 Application::Application(int aWidth, int aHeight, const std::string& aName, bool aIntro) : m_width(aWidth), m_height(aHeight), m_appName(aName), m_isVisibleIntroduction(aIntro) {
 	if (aWidth < 128 || aHeight < 128) {
 		Logger::fatal("The height or table setting has been set lower than is permissible");
@@ -34,6 +38,11 @@ void Application::run() {
 		InputMouse::init(&m_window); // Initialize mouse input
 
 		AudioEngine2D::init(); // Initialize the audio engine
+
+		IMGUI_CHECKVERSION();
+		ImGui::CreateContext();
+		ImGui_ImplGlfw_InitForOpenGL(m_window.getWindow(), true);
+		ImGui_ImplOpenGL3_Init("#version 330");
 
 		stbi_set_flip_vertically_on_load(true); // Flip textures vertically on load
 
@@ -99,11 +108,24 @@ void Application::run() {
 				if (m_renderCallBack != nullptr) { // Receive the game renderer
 					m_renderCallBack();
 				}
+
+				ImGui_ImplOpenGL3_NewFrame();
+				ImGui_ImplGlfw_NewFrame();
+
+				ImGui::NewFrame();
+				ImGui::ShowDemoWindow();
+				ImGui::Render();
+				ImGui_ImplOpenGL3_RenderDrawData(ImGui::GetDrawData());
 			}
 
 			m_window.swapBuffers(); // Swap the buffers (the front buffer is what we currently see, and the back buffer is what will be displayed on the next frame). This prevents the user from seeing the frame being drawn in real time, showing a pre-rendered frame instead
 			m_window.pollEvents(); // Check if any events were triggered (such as keyboard input, etc.), update the window state, and invoke the corresponding functions (which can be registered via callback methods)
 		}
+
+		AudioEngine2D::shutdown();
+		ImGui_ImplOpenGL3_Shutdown();
+		ImGui_ImplGlfw_Shutdown();
+		ImGui::DestroyContext();
 	}
 	else {
 		Logger::fatal("class Application has not been initialized");
@@ -113,7 +135,6 @@ void Application::run() {
 
 void Application::close() {
 	if (m_isInitialized) {
-		AudioEngine2D::shutdown();
 		m_window.setShouldClose(true);
 	}
 	else {

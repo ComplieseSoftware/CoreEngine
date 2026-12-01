@@ -32,8 +32,8 @@ public:
 
 	void setBackgroundColor(float R, float G, float B, float Alpha);
 private:
-	Renderer m_render{};
 	Window m_window{};
+	Renderer m_render{};
 
 	Shader m_gameShaders{};
 	Shader m_uiShaders{};

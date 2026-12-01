@@ -3,7 +3,7 @@
 #include <string_view>
 
 namespace Config {
-	inline constexpr std::string_view engineVersion = "0.2.1 Beta" ;
+	inline constexpr std::string_view engineVersion = "0.3-dev0.1 Beta" ;
 	inline constexpr std::string_view engineName = "Core Engine 2026";
 
 	inline constexpr unsigned short versionMajor = 0;

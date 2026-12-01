@@ -3,7 +3,7 @@
 #include <glad/glad.h>
 #include <string>
 
-#include "../../../Dependencies/stb_image/stb_image.h"
+#include "stb_image/stb_image.h"
 #include "logger/logger.h"
 
 class Texture2D {
@@ -19,6 +19,8 @@ public:
 private:
 	uint32_t m_texture{};
 
-	int m_width, m_height, m_nrChannels;
+	int m_width{};
+	int m_height{};
+	int m_nrChannels{};
 	unsigned char* m_data{};
 };

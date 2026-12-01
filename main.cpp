@@ -7,138 +7,179 @@
 
 #include "logger/Logger.h"
 #include "renderer/Renderer.h"
+#include "renderer/framebuffer/Framebuffer.h"
 #include "renderer/window/WindowRenderer.h"
 #include "renderer/textures/Texture2D.h"
-
 #include "shaders/src/Shader.h"
+#include "audioEngine/2DAudioEngine/AudioEngine2D.h"
+#include "api/input/keyboard/InputKeyboard.h"
+#include "entity/Entity.h"
+#include "utils/FileDialog.h"
 
-#include "Dependencies/stb_image/stb_image.h"
+#include "imgui.h"
+#include "imgui_impl_glfw.h"
+#include "imgui_impl_opengl3.h"
 
-//#define WIDTH 1680
-//#define HEIGHT 920
-//
-//#define INTRODUCTION_VISIBLE //Закоментировать, если вы хотите отключить заставку
-//
-//void framebuffer_size_callback(GLFWwindow* window, int width, int height);
-//void processInput();
-void fixWorkingDirectory();
-//
-//enum currRender {
-//	NONE,
-//	TRI,
-//	CUB,
-//	LOADING,
-//	GAME
-//};
-
-//static Renderer render{};
-//static Window window{};
-//
-//static Shader gameShaders{};
-//static Shader uiShaders{};
-//
-//static Texture2D textureBrick{};
-//static Texture2D textureWood{};
-//static Texture2D textureLoading{};
-//
-//static currRender currGameState{};
-//static currRender curr{};
-//
-//static GLFWimage icon{};
-//
-//static bool blockInput{ false };
+int WIDTH{ 1680 };
+int HEIGHT{ 920 };
 
 int main() {
-	//fixWorkingDirectory();
+	Window window{};
+	Renderer render{};
 
-	//int channels;
-	//icon.pixels = stbi_load("materials/icon48x48.png", &icon.width, &icon.height, &channels, 0);
+	Shader gameShaders{};
+	Shader uiShaders{};
 
-	//if (icon.pixels) {
-	//	window.setIcon(icon);
+	Texture2D brickTexture{};
 
-	//	stbi_image_free(icon.pixels);
-	//}
-	//else {
-	//	Logger::warn("Failed to load window icon");
-	//}
+	Framebuffer FBO{};
 
-	//render.init();
+	window.init(WIDTH, HEIGHT, "Core Engine 2026 | Editor"); // Initialize the window
+	render.init(); // Initialize the renderer
 
-	//stbi_set_flip_vertically_on_load(true);
+	FBO.init(800, 600);
 
-	//gameShaders.init("Shaders/vertex.vert", "Shaders/fragment.frag");
-	//uiShaders.init("Shaders/vertexUI.vert", "Shaders/fragment.frag");
+	window.setIcon("materials/icon256x256.png");
+	window.setMaximizeWindow();
 
-	//textureBrick.loadTexture2D("materials/brick.png");
-	//textureBrick.imageFree2D();
+	InputKeyboard::init(&window); // Initialize keyboard input
+	AudioEngine2D::init(); // Initialize the audio engine
 
-	//textureWood.loadTexture2D("materials/wood.png");
-	//textureWood.imageFree2D();
+	IMGUI_CHECKVERSION();
+	ImGui::CreateContext();
 
-	//textureLoading.loadTexture2D("materials/loadingScreen.png");
-	//textureLoading.imageFree2D();
+	ImGuiIO& io = ImGui::GetIO();
+	io.ConfigFlags |= ImGuiConfigFlags_DockingEnable;
 
-	//render.setClearColor(0.2f, 0.3f, 0.3f, 1.0f);
+	ImGui_ImplGlfw_InitForOpenGL(window.getWindow(), true);
+	ImGui_ImplOpenGL3_Init("#version 330");
 
-	//curr = currRender::LOADING;
+	stbi_set_flip_vertically_on_load(true); // Flip textures vertically on load
 
-	//while (!window.getShouldClose()) { //После каждой итерации проверяем, поступала ли команда о закрытии окна, если да, то выполняем функции в цикле:
-	//	gameShaders.setFloat("screenHalf", (float)HEIGHT / WIDTH);
-	//	render.clear();
-	//	
-	//	//processInput(); //Наша функция для обработки ввода
+	gameShaders.init("Shaders/vertex.vert", "Shaders/fragment.frag"); // Initialize the game shader
+	uiShaders.init("Shaders/vertexUI.vert", "Shaders/fragment.frag"); // Initialize the UI shader
 
-	//	#ifdef INTRODUCTION_VISIBLE
-	//		if (curr == currRender::LOADING) {
-	//			blockInput = true;
+	brickTexture.loadTexture2D("materials/brick.png");
+	brickTexture.imageFree2D();
 
-	//			float currentTime = glfwGetTime();
-	//			static float loadingStartTime = glfwGetTime();
-	//			float timePassed = currentTime - loadingStartTime;
-	//			if (timePassed >= 3.0f) {
-	//				textureLoading.disable();
-	//				curr = currRender::CUB;
-	//			} else {
-	//				render.drawQuad(-1.0f, -1.0f, 2.0f, 2.0f, textureLoading, uiShaders);
+	double lastTime = glfwGetTime();
 
-	//				render.flush(textureLoading, uiShaders);
-	//			}
-	//		}
-	//	#endif //INTRODUCTION_VISIBLE
+	render.setClearColor(0.2f, 0.3f, 0.3f, 1.0f); // Set the background color
 
-	//	if (curr == currRender::CUB) {
-	//		blockInput = false;
-	//		render.drawQuad(0.0f, 0.0f, 0.5f, 0.5f, textureBrick, gameShaders);
+	std::vector<Entity> entities{};
+	std::vector<Texture2D> textures{};
+	int selectedID{};
 
-	//		render.flush(textureBrick, gameShaders);
-	//	}
-	//	else if (curr == currRender::TRI) {
-	//		blockInput = false;
-	//	}
+	while (!window.getShouldClose()) { // After each iteration, check if a command to close the window was received; if so, execute the functions in the loop:
+		FBO.bind();
 
-	//	window.swapBuffers(); //Меняем буфера(первый буфер это то, что мы видим сейчас, а второй это то, что мы должны будем увидеть на следующем кадре). Это нужно, чтобы пользователь не видел, то как мы отрисовываем кадр, а уже показывали заранее отрисованный кадр
-	//	window.pollEvents(); //Проверяем, поступали ли какие-то события, например ввод с клавиаутры и т.д, обновляет состояние окна и вызывает соответствующие функции(которые можно зарегистрировать при помощи callback-методов)
-	//}
+		render.clear(); // Clear the screen
+		gameShaders.setFloat("screenHalf", (float)FBO.getHeight() / FBO.getWidth()); // Pass a parameter to the shader to prevent horizontal stretching
 
-	//window.close();
+		for (int i = 0; i < entities.size(); i++) {
+			render.drawEntity(entities.at(i), gameShaders);
+		}
 
-	//textureBrick.disable();
-	//textureWood.disable();
+		FBO.unbind();
+
+		//glfwGetFramebufferSize(window.getWindow(), &WIDTH, &HEIGHT);
+
+		if (WIDTH > 0 && HEIGHT > 0) {
+			glViewport(0, 0, WIDTH, HEIGHT);
+		}
+
+		render.clear(); // Clear the screen
+
+		double currentTime = glfwGetTime();
+		float dt = static_cast<float>(currentTime - lastTime); // Get deltaTime
+
+		std::string dtText = std::to_string(dt);
+		std::string fpsText = std::to_string(1.0f / dt);
+
+		lastTime = currentTime;
+
+		ImGui_ImplOpenGL3_NewFrame();
+		ImGui_ImplGlfw_NewFrame();
+
+		if (InputKeyboard::isPressed(Key::KEY_ESCAPE)) {
+			window.setShouldClose(true);
+		}
+
+		ImGui::NewFrame();
+
+		ImGui::DockSpaceOverViewport();
+
+		ImGui::Begin("Stats");
+			ImGui::Text(dtText.c_str());
+			ImGui::Text(fpsText.c_str());
+		ImGui::End();
+
+		ImGui::Begin("Viewport");
+			ImVec2 viewportS = ImGui::GetContentRegionAvail();
+			FBO.resize(viewportS.x, viewportS.y);
+			ImGui::Image((ImTextureID)(intptr_t)FBO.getTexture(), viewportS, ImVec2(0, 1), ImVec2(1, 0));
+		ImGui::End();
+
+		ImGui::Begin("File Manager");
+			if (ImGui::Button("Add Quad")) {
+				entities.emplace_back(std::format("Entity {}", entities.size() + 1), 0.0f, 0.0f, 0.3f, 0.3f, &brickTexture);
+				selectedID = entities.back().getID();
+			}
+
+			for (int i = 0; i < entities.size(); i++) {
+				bool isSelected = entities.at(i).getID() == selectedID;
+
+				if (ImGui::Selectable(entities.at(i).getName().c_str(), isSelected)) {
+					selectedID = entities.at(i).getID();
+				}
+			}
+		ImGui::End();
+
+		ImGui::Begin("Inspector");
+			Entity* selectedEntity{nullptr};
+
+			for (int i = 0; i < entities.size(); i++) {
+				if (entities.at(i).getID() == selectedID) {
+					selectedEntity = &entities.at(i);
+				}
+			}
+
+			if (selectedEntity != nullptr) {
+				ImGui::Text((selectedEntity->getName()).c_str());
+				ImGui::DragFloat("X Position:", &selectedEntity->getX(), 0.01f);
+				ImGui::DragFloat("Y Position:", &selectedEntity->getY(), 0.01f);
+
+				ImGui::DragFloat("Width:", &selectedEntity->getWidth(), 0.01f);
+				ImGui::DragFloat("Height:", &selectedEntity->getHeight(), 0.01f);
+
+				if (ImGui::Button(std::format("Delete {}", selectedEntity->getName()).c_str())) {
+					selectedEntity->deleteEntity();
+					selectedID = 0;
+				}
+
+				if (ImGui::Button("Load texture")) {
+					std::string texturePath = openFileDialog("PNG Files (*.png)\0*.png\0All Files (*.*)\0*.*\0");
+				}
+			}
+			else {
+				ImGui::Text("Entity not selected");
+			}
+		ImGui::End();
+
+		ImGui::Render();
+		ImGui_ImplOpenGL3_RenderDrawData(ImGui::GetDrawData());
+
+		std::erase_if(entities, [](const Entity& e) {
+			return e.isDead();
+			});
+
+		window.swapBuffers(); // Swap the buffers (the front buffer is what we currently see, and the back buffer is what will be displayed on the next frame). This prevents the user from seeing the frame being drawn in real time, showing a pre-rendered frame instead
+		window.pollEvents(); // Check if any events were triggered (such as keyboard input, etc.), update the window state, and invoke the corresponding functions (which can be registered via callback methods)
+	}
+
+	ImGui_ImplOpenGL3_Shutdown();
+	ImGui_ImplGlfw_Shutdown();
+	ImGui::DestroyContext();
 
 	return 0;
-}
-
-void fixWorkingDirectory() {
-	namespace fs = std::filesystem;
-
-	// Если папки Shaders нет рядом с исполняемым файлом (запуск из x64/Debug или x64/Release)
-	if (!fs::exists("Shaders")) {
-		if (fs::exists("../../Shaders")) {
-			fs::current_path("../../"); // Переключаем рабочую директорию на корень проекта
-		}
-		else if (fs::exists("../Shaders")) {
-			fs::current_path("../");
-		}
-	}
 }

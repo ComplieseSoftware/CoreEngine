@@ -5,7 +5,6 @@
 #include "shaders/src/Shader.h"
 
 void Renderer::init() {
-
 	glGenVertexArrays(1, &m_VAO); //Также, как и с VBO(glGenBuffers) "регистрируем" VAO, как буффер, только вместо glGenBuffers, мы используем glGenVertexArrays
 	glBindVertexArray(m_VAO); //Привязываем VAO, чтобы OpenGL сохранял в нём настройки атрибутов вершин
 
@@ -44,6 +43,8 @@ void Renderer::drawQuad(float x, float y, float width, float height, const Textu
 		{ x,         y + height, 0.0f, 0.0f, 1.0f }  // Угол 3 (Верх-Лево)
 	};
 
+	glBindVertexArray(m_VAO);
+
 	if (m_activeVBO != m_VBO) {
 		glBindBuffer(GL_ARRAY_BUFFER, m_VBO);
 		m_activeVBO = m_VBO;
@@ -51,10 +52,34 @@ void Renderer::drawQuad(float x, float y, float width, float height, const Textu
 
 	glBufferSubData(GL_ARRAY_BUFFER, 0, sizeof(vertices), vertices); //ИМЕННО ОБНОВЛЯЕМ данные в наш VBO. Так как glBufferData полностью пересоздаёт буфер, а тут мы просто обновляем данные буфера 
 
-	if (texture.getTextureID() != m_activeTexture) {
-		texture.bindTexture2D();
-		m_activeTexture = texture.getTextureID();
+	texture.bindTexture2D();
+
+	if (m_activeShader != shaderProgram.getID()) {
+		shaderProgram.use(); //Активируем программу шейдеров. Теперь каждый шейдер и вызов отрисовки, после использования glUseProgram, будут использовать этот объект программы (и, следовательно, эти шейдеры)
+		m_activeShader = shaderProgram.getID();
 	}
+
+	glDrawElements(GL_TRIANGLES, 6, GL_UNSIGNED_INT, 0);
+}
+
+void Renderer::drawEntity(Entity& entity, const Shader& shaderProgram) {
+	Vertex3D vertices[4] = {
+	{ entity.getX(),         entity.getY(),          0.0f, 0.0f, 0.0f}, // Угол 0 (Низ-Лево)
+	{ entity.getX() + entity.getWidth(), entity.getY(),          0.0f, 1.0f, 0.0f}, // Угол 1 (Низ-Право)
+	{ entity.getX() + entity.getWidth(), entity.getY() + entity.getHeight(), 0.0f, 1.0f, 1.0f }, // Угол 2 (Верх-Право)
+	{ entity.getX(),         entity.getY() + entity.getHeight(), 0.0f, 0.0f, 1.0f}  // Угол 3 (Верх-Лево)
+	};
+
+	glBindVertexArray(m_VAO);
+
+	if (m_activeVBO != m_VBO) {
+		glBindBuffer(GL_ARRAY_BUFFER, m_VBO);
+		m_activeVBO = m_VBO;
+	}
+
+	glBufferSubData(GL_ARRAY_BUFFER, 0, sizeof(vertices), vertices); //ИМЕННО ОБНОВЛЯЕМ данные в наш VBO. Так как glBufferData полностью пересоздаёт буфер, а тут мы просто обновляем данные буфера 
+
+	(*(entity.getTexture())).bindTexture2D();
 
 	if (m_activeShader != shaderProgram.getID()) {
 		shaderProgram.use(); //Активируем программу шейдеров. Теперь каждый шейдер и вызов отрисовки, после использования glUseProgram, будут использовать этот объект программы (и, следовательно, эти шейдеры)

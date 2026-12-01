@@ -9,11 +9,12 @@ public:
 	~Window();
 
 	void init(const int width, const int height, const std::string& title);
-	void swapBuffers();
-	void pollEvents();
+	void swapBuffers() const;
+	void pollEvents() const;
 	void setShouldClose(const bool shClose);
 	void close();
 	void setIcon(const std::string& iconPath);
+	void setMaximizeWindow() const;
 
 	GLFWwindow* getWindow() const;
 

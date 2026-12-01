@@ -5,7 +5,9 @@
 
 class AudioEngine2D {
 public:
-	static bool init();
+	~AudioEngine2D();
+
+	static void init();
 	static void shutdown();
 
 	static void playOneShot(const std::string& soundPath);
@@ -17,5 +19,5 @@ private:
 	inline static ma_engine m_engine{};
 	inline static ma_result m_result{};
 
-	inline static bool m_isInit{ false };
+	inline static bool m_isInit{};
 };

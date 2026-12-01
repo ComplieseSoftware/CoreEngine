@@ -6,6 +6,7 @@
 #include "shaders/src/Shader.h"
 #include "vertex3D/vertex3D.h"
 #include "textures/texture2D.h"
+#include "entity/Entity.h"
 
 class Renderer {
 public:
@@ -13,13 +14,14 @@ public:
 	void setClearColor(float R, float G, float B, float Alpha) const;
 
 	void drawQuad(float x, float y, float width, float height, const Texture2D& texture, const Shader& shaderProgram);
-	//void flush(const Texture2D& texture, const Shader& shaderProgram);
+	void drawEntity(Entity& entity, const Shader& shaderProgram);
 
 	void init();
 private:
 	uint32_t m_activeVBO{ 0 };
 	uint32_t m_activeShader{ 0 };
 	uint32_t m_activeTexture{ 0 };
+	uint32_t m_activeVAO{ 0 };
 
 	uint32_t m_VBO{}; // VBO(Vertex Buffer Object) - хранит все наши координаты для дальнейшего преобразования в вершины
 	uint32_t m_VAO{}; // VAO (Vertex Array Object) — хранит настройки атрибутов вершин и связанные с ними VBO.

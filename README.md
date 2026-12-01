@@ -1,13 +1,13 @@
 ![Powered By](materials/PoweredByCore.png)
 
-# CoreEngine
+# Core Engine
 
 ![C++20](https://img.shields.io/badge/Language-C%2B%2B20-blue.svg)
 ![OpenGL](https://img.shields.io/badge/API-OpenGL%203.3%20Core-green.svg)
 ![Platform](https://img.shields.io/badge/Platform-Windows%20x64-orange.svg)
 ![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)
 
-**Core Engine** is a lightweight, custom 2D/3D game engine built from scratch in modern **C++20** and **OpenGL 3.3 Core Profile**. Designed from first principles, the engine focuses on clean architectural boundaries, zero-overhead abstractions, and direct hardware interaction.
+**Core Engine** is a lightweight, custom 2D/3D(soon) game engine built from scratch in modern **C++20** and **OpenGL 3.3 Core Profile**. Designed from first principles, the engine focuses on clean architectural boundaries, zero-overhead abstractions, and direct hardware interaction.
 
 ---
 
@@ -22,7 +22,7 @@ Constructive feedback, code reviews, architecture tips, and contributions are al
 ---
 ![Gameplay Demo](materials/GameplayCoreEngineRecord.gif)
 
-## Key Architecture & Features
+## Key Architecture & Features (**APPLICABLE ONLY TO STABLE VERSION 0.2.1**)
 
 - **Decoupled Engine-Game Architecture:**
   - `Core Engine` compiles as an independent Static Library (`.lib`).
