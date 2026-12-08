@@ -5,7 +5,6 @@
 
 void GameTexture2D::setImage(const std::string& imgPath) {
 	m_texture.loadTexture2D(imgPath);
-	m_texture.imageFree2D();
 }
 
 void GameTexture2D::use() {

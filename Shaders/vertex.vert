@@ -2,10 +2,9 @@
 
 layout(location = 0) in vec3 aPos; // Объявляем входную переменную aPos, которая получает 3 числа через вход с индексом 0
 layout(location = 1) in vec2 aTexCoord;
- 
+
 uniform float screenHalf;
 
-//out vec3 Color; //На выходе шейдера мы получим vertexColor. С.М далее фрагментный шейдер
 out vec2 TexCoord;
 
 void main() {

@@ -1,0 +1,2 @@
+[2026-12-4 19:43:47] [ERROR] - Failed to load texture
+[2026-12-4 19:43:47] [ERROR] - Failed to load texture

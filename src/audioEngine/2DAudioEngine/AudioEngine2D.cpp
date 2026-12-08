@@ -33,7 +33,7 @@ void AudioEngine2D::shutdown() {
     }
 }
 
-void AudioEngine2D::playOneShot(const std::string& audioPath) {
+void AudioEngine2D::playSound(const std::string& audioPath) {
     if (m_isInit) {
         ma_engine_play_sound(&m_engine, audioPath.c_str(), NULL);
     }

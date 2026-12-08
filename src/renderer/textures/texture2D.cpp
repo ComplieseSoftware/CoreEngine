@@ -13,16 +13,16 @@ Texture2D::~Texture2D() {
 void Texture2D::loadTexture2D(const std::string& path) {
 	m_data = stbi_load(path.c_str(), &m_width, &m_height, &m_nrChannels, 0); // Load texture data
 
-	glPixelStorei(GL_UNPACK_ALIGNMENT, 1); // Specify the data reading format (otherwise an access violation error will occur: memory could not be read)
-
-	glGenTextures(1, &m_texture); // Create a texture object
-	glBindTexture(GL_TEXTURE_2D, m_texture); // Bind the texture as GL_TEXTURE_2D since we are working with a 2D texture
-
-	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_REPEAT); // Configure texture wrapping. The 1st parameter specifies the texture target (2D, so GL_TEXTURE_2D), the 2nd specifies the option and axis to configure, and the 3rd sets the wrapping mode (we use standard repeating)
-	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
-	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR_MIPMAP_LINEAR);
-
 	if (m_data) {
+		glPixelStorei(GL_UNPACK_ALIGNMENT, 1); // Specify the data reading format (otherwise an access violation error will occur: memory could not be read)
+
+		glGenTextures(1, &m_texture); // Create a texture object
+		glBindTexture(GL_TEXTURE_2D, m_texture); // Bind the texture as GL_TEXTURE_2D since we are working with a 2D texture
+
+		glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_REPEAT); // Configure texture wrapping. The 1st parameter specifies the texture target (2D, so GL_TEXTURE_2D), the 2nd specifies the option and axis to configure, and the 3rd sets the wrapping mode (we use standard repeating)
+		glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+		glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR_MIPMAP_LINEAR);
+
 		if (m_nrChannels == 3) {
 			glTexImage2D(GL_TEXTURE_2D, 0, GL_RGB, m_width, m_height, 0, GL_RGB, GL_UNSIGNED_BYTE, m_data); // Generate the texture
 			/*
@@ -45,9 +45,12 @@ void Texture2D::loadTexture2D(const std::string& path) {
 			glGenerateMipmap(GL_TEXTURE_2D); // Generate mipmaps for our texture
 			glBindTexture(GL_TEXTURE_2D, 0); // Disable texture
 		}
+
+		stbi_image_free(m_data);
 	}
 	else {
 		Logger::error("Failed to load texture");
+		stbi_image_free(m_data);
 	}
 }
 
@@ -68,4 +71,12 @@ void Texture2D::disable() {
 
 int Texture2D::getTextureID() const {
 	return m_texture;
+}
+
+int Texture2D::getHeight() const {
+	return m_height;
+}
+
+int Texture2D::getWidth() const {
+	return m_width;
 }

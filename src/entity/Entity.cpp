@@ -27,8 +27,8 @@ void Entity::deleteEntity() {
 	m_isDead = true;
 }
 
-void Entity::setTexture(const std::string& path) {
-	m_texture->loadTexture2D(path);
+void Entity::setTexture(Texture2D& texture) {
+	m_texture = &texture;
 }
 
 bool Entity::isDead() const {
@@ -59,7 +59,7 @@ int& Entity::getGlobalID() {
 	return s_id;
 }
 
-std::string Entity::getName() {
+std::string& Entity::getName() {
 	return m_name;
 }
 

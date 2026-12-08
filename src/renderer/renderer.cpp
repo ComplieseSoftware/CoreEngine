@@ -1,4 +1,5 @@
 #include <glad/glad.h>
+#include <GLFW/glfw3.h>
 #include <cstdint>
 
 #include "renderer.h"
@@ -70,6 +71,9 @@ void Renderer::drawEntity(Entity& entity, const Shader& shaderProgram) {
 	{ entity.getX(),         entity.getY() + entity.getHeight(), 0.0f, 0.0f, 1.0f}  // Угол 3 (Верх-Лево)
 	};
 
+	glEnable(GL_BLEND);
+	glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
+
 	glBindVertexArray(m_VAO);
 
 	if (m_activeVBO != m_VBO) {
@@ -95,4 +99,8 @@ void Renderer::clear() const {
 
 void Renderer::setClearColor(float R, float G, float B, float Alpha) const {
 	glClearColor(R, G, B, Alpha); //Задём, цвет которым будет очищаться цветовой буфер, т.е при очистки экрана мы будем получать этот цвет
+}
+
+void Renderer::changeVSync(bool& state) {
+	glfwSwapInterval(state);
 }

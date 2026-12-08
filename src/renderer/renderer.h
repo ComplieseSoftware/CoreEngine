@@ -17,6 +17,8 @@ public:
 	void drawEntity(Entity& entity, const Shader& shaderProgram);
 
 	void init();
+
+	void changeVSync(bool& state);
 private:
 	uint32_t m_activeVBO{ 0 };
 	uint32_t m_activeShader{ 0 };

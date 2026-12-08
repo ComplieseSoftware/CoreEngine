@@ -8,6 +8,10 @@
 
 class Texture2D {
 public:
+	Texture2D(const Texture2D&) = delete;
+	Texture2D& operator=(const Texture2D&) = delete;
+
+	Texture2D() = default;
 	~Texture2D();
 
 	void loadTexture2D(const std::string& picPath);
@@ -16,6 +20,8 @@ public:
 	void disable();
 
 	int getTextureID() const;
+	int getHeight() const;
+	int getWidth() const;
 private:
 	uint32_t m_texture{};
 

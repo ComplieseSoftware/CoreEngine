@@ -8,7 +8,7 @@ public:
 	Entity(const std::string& aName, float aX, float aY, float aWidth, float aHeight, Texture2D* aTexture);
 
 	void deleteEntity();
-	void setTexture(const std::string& path);
+	void setTexture(Texture2D& texture);
 
 	bool isDead() const;
 
@@ -21,7 +21,7 @@ public:
 	int& getID();
 	int& getGlobalID();
 
-	std::string getName();
+	std::string& getName();
 	Texture2D* getTexture();
 private:
 	inline static int s_id{}; //Global ID for counter
